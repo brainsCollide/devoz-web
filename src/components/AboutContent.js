@@ -9,7 +9,7 @@ export default function AboutContent({ about }) {
     <>
       <section className="section-y">
         <Reveal className="wrap grid gap-10 lg:grid-cols-12">
-          <p className="label lg:col-span-3">Cerita kami</p>
+          <p className="label lg:col-span-3">Cerita Kami</p>
           <div className="lg:col-span-9">
             <h2 className="h-section max-w-3xl"><Rich text={about.storyTitle} /></h2>
             <div className="mt-10 gap-10 space-y-6 leading-relaxed text-ink2 md:columns-2 md:space-y-0 [&>p]:mb-6 [&>p]:break-inside-avoid">
