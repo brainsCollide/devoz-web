@@ -13,6 +13,7 @@ export const schemaTypes = [
     f("email", "string", "Email"),
     f("instagram", "url", "Link Instagram"),
     f("tagline", "text", "Tagline footer", { rows: 2 }),
+    f("logo", "image", "Logo header (opsional)", { options: { hotspot: true }, description: "PNG transparan, idealnya melebar. Klik ikon crop untuk memotong." }),
   ]),
  single("homePage", "Homepage", [
   f("heroPrefix", "string", "Judul baris 1 (contoh: Website untuk)"),
@@ -73,7 +74,7 @@ export const schemaTypes = [
     strs("services", "Layanan yang dikerjakan"),
     f("caseHeadline", "string", "Headline studi kasus"),
     f("studiKasus", "text", "Studi kasus", { rows: 8 }),
-    f("gallery", "array", "Galeri", { of: [{ type: "image" }] }),
+    f("gallery", "array", "Galeri", { of: [{ type: "image", options: { hotspot: true } }] }),
   ]),
   doc("testimonial", "Testimoni", [
     f("name", "string", "Nama"),
@@ -81,5 +82,5 @@ export const schemaTypes = [
     f("rating", "number", "Rating (1-5)", { validation: (r) => r.min(1).max(5), initialValue: 5 }),
     f("text", "text", "Isi testimoni", { rows: 4 }),
   ]),
-  doc("client", "Klien", [f("name", "string", "Nama klien"), f("logo", "image", "Logo (opsional, kalau kosong tampil teks)"), f("url", "url", "Link (opsional)")]),
+  doc("client", "Klien", [f("name", "string", "Nama klien"), f("logo", "image", "Logo (opsional, kalau kosong tampil teks)", { options: { hotspot: true } }), f("url", "url", "Link (opsional)")]),
 ];

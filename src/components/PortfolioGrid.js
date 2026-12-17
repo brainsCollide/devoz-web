@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
 
 const types = [{ l: "Semua", v: "all" }, { l: "Client", v: "client" }, { l: "Konsep", v: "concept" }];
@@ -30,7 +31,7 @@ export default function PortfolioGrid({ projects }) {
         {shown.length ? (
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
             {shown.map((p, i) => (
-              <div key={p.slug} className={i % 3 === 1 ? "lg:mt-16" : i % 3 === 2 ? "lg:mt-8" : ""}><ProjectCard project={p} n={i + 1} /></div>
+              <Reveal key={p.slug} delay={(i % 3) * 0.1} className={i % 3 === 1 ? "lg:mt-16" : i % 3 === 2 ? "lg:mt-8" : ""}><ProjectCard project={p} n={i + 1} /></Reveal>
             ))}
           </div>
         ) : (

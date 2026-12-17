@@ -19,7 +19,7 @@ export default function Packages({ categories, settings }) {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-3">
-          {cat.packages.map((pkg) => {
+          {cat.packages.map((pkg, i) => {
             const hl = pkg.highlight;
             const head = pkg.features.slice(0, 6);
             const rest = pkg.features.slice(6);
@@ -30,7 +30,7 @@ export default function Packages({ categories, settings }) {
               </li>
             );
             return (
-              <div key={pkg.name} className={`relative flex flex-col overflow-hidden rounded-[20px] p-8 ${hl ? "bg-navy text-white" : "border border-line bg-white"}`}>
+              <div key={`${cat.name}-${pkg.name}`} style={{ animationDelay: `${i * 100}ms` }} className={`rise transition-shadow duration-500 hover:shadow-xl relative flex flex-col overflow-hidden rounded-[20px] p-8 ${hl ? "bg-navy text-white" : "border border-line bg-white"}`}>
                 {hl && <div aria-hidden className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand/50 blur-[70px]" />}
                 <div className="relative flex items-center justify-between">
                   <h3 className="text-lg font-semibold">{pkg.name}</h3>
